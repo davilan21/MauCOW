@@ -6,7 +6,7 @@ import PatternPreview from '../panels/PatternPreview.jsx';
 import { PRODUCTION_TYPES, NECK_STYLES, SLEEVE_STYLES } from '../../constants/patternConfig.js';
 
 export default function ExportModal({ onClose }) {
-  const fabricRef = useCanvas();
+  const { fabricRef } = useCanvas();
   const design = useDesignStore(s => s.design);
   const { handleExportSVG, handleExportPDF, loading, error } = useExport(fabricRef);
 

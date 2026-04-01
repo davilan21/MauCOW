@@ -6,10 +6,14 @@ import { getShirtPath } from '../templates/shirtPaths.js';
 
 export function useFabricCanvas(canvasElRef) {
   const fabricRef = useRef(null);
+  const initializedRef = useRef(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!canvasElRef.current) return;
+    // Guard against double-invocation (React StrictMode or HMR)
+    if (initializedRef.current) return;
+    initializedRef.current = true;
 
     const canvas = new fabric.Canvas(canvasElRef.current, {
       width: CANVAS_WIDTH_PX,
@@ -37,11 +41,12 @@ export function useFabricCanvas(canvasElRef) {
     return () => {
       canvas.dispose();
       fabricRef.current = null;
+      initializedRef.current = false;
       setReady(false);
     };
   }, []);
 
-  return { fabricCanvas: fabricRef.current, ready, fabricRef };
+  return { fabricRef, ready };
 }
 
 /**

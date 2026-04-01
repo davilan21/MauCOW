@@ -4,7 +4,8 @@ import { useFabricCanvas, applyShirtTemplate } from '../../hooks/useFabricCanvas
 import { useDesignSync } from '../../hooks/useDesignSync.js';
 import { useDesignStore } from '../../store/designStore.js';
 
-export const CanvasContext = createContext(null);
+// Context provides { fabricRef, ready }
+export const CanvasContext = createContext({ fabricRef: { current: null }, ready: false });
 
 export function useCanvas() {
   return useContext(CanvasContext);
@@ -29,7 +30,7 @@ export default function DesignCanvas() {
   useDesignSync(fabricRef, ready);
 
   return (
-    <CanvasContext.Provider value={fabricRef}>
+    <CanvasContext.Provider value={{ fabricRef, ready }}>
       <div className="flex items-center justify-center flex-1 bg-slate-100 overflow-hidden">
         <div className="relative shadow-xl rounded-lg overflow-hidden bg-white">
           <canvas

@@ -11,13 +11,13 @@ import {
 import { useCanvas } from '../canvas/DesignCanvas.jsx';
 
 export default function ElementPanel() {
-  const fabricRef = useCanvas();
+  const { fabricRef, ready } = useCanvas();
   const addElement = useDesignStore(s => s.addElement);
   const imageInputRef = useRef(null);
   const logoInputRef = useRef(null);
 
   const handleAddText = () => {
-    if (!fabricRef?.current) return;
+    if (!ready || !fabricRef?.current) return;
     const element = createTextElement({
       fabricProps: { left: 300, top: 360, scaleX: 1, scaleY: 1, angle: 0, originX: 'center', originY: 'center' },
     });
@@ -27,7 +27,7 @@ export default function ElementPanel() {
 
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
-    if (!file || !fabricRef?.current) return;
+    if (!file || !ready || !fabricRef?.current) return;
     e.target.value = '';
 
     const src = await fileToDataURL(file);
@@ -38,7 +38,7 @@ export default function ElementPanel() {
 
   const handleLogoUpload = async (e) => {
     const file = e.target.files?.[0];
-    if (!file || !fabricRef?.current) return;
+    if (!file || !ready || !fabricRef?.current) return;
     e.target.value = '';
 
     let src;

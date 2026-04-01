@@ -5,7 +5,7 @@ import { useCanvas } from '../canvas/DesignCanvas.jsx';
 const FONTS = ['Arial', 'Georgia', 'Verdana', 'Courier New', 'Times New Roman', 'Impact', 'Trebuchet MS'];
 
 export default function TextOptions() {
-  const fabricRef = useCanvas();
+  const { fabricRef } = useCanvas();
   const selectedId = useDesignStore(s => s.selectedElementId);
   const activeSide = useDesignStore(s => s.activeSide);
   const elements = useDesignStore(s => s.design.elements[s.activeSide]);

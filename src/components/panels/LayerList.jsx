@@ -4,7 +4,7 @@ import { useCanvas } from '../canvas/DesignCanvas.jsx';
 import clsx from 'clsx';
 
 export default function LayerList() {
-  const fabricRef = useCanvas();
+  const { fabricRef } = useCanvas();
   const activeSide = useDesignStore(s => s.activeSide);
   const elements = useDesignStore(s => s.design.elements[s.activeSide]);
   const selectedId = useDesignStore(s => s.selectedElementId);
