@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDesignStore } from '../../store/designStore.js';
 
-export default function Toolbar({ onExport }) {
+export default function Toolbar({ onExport, onHelp }) {
   const name = useDesignStore(s => s.design.name);
   const setDesignName = useDesignStore(s => s.setDesignName);
   const undo = useDesignStore(s => s.undo);
@@ -104,6 +104,15 @@ export default function Toolbar({ onExport }) {
           <input type="file" accept=".json" className="hidden" onChange={handleLoadJSON} />
         </label>
       </div>
+
+      {/* Help */}
+      <button
+        onClick={onHelp}
+        className="btn-ghost text-sm"
+        title="Cómo usar MauCOW"
+      >
+        ?
+      </button>
 
       {/* Export */}
       <button
